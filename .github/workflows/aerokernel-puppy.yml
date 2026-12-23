@@ -1,0 +1,28 @@
+name: aerokernel-puppy
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - aerokernel
+    paths:
+      - '.github/workflows/aerokernel-puppy.yml'
+      - 'woof-distro/x86_64/debian/dpupt64retro/_00build_2.conf'
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      repo: varaoisiru/woof-CE
+      ref: aerokernel
+      name: Aerokernel
+      version: '1.0'
+      arch: x86_64
+      compat-distro: debian
+      compat-distro-version: dpupt64retro
+      kernel: debian-trixie
+      variant: retro
+      prefix: aerokernel
+      artifact: aerokernel-puppy
+      retention: 15
+      runner: ubuntu-24.04
