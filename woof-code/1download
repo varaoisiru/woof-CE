@@ -95,6 +95,12 @@ do
 	# z|http://mirror.aarnet.edu.au/pub/slackware/slackware-14.2|Packages-slackware-14.2-official
 	REPOS="$(echo "$XREPOS" | grep "|${DBFILE}$")
 $(echo "$XREPOS" | grep -v "|${DBFILE}$")"
+	# Debian security updates live under pool/updates/ on debian-security,
+	# not on the main archive mirrors. Try the security mirror first for them.
+	if echo "$DB_path" | grep -q '^pool/updates/' && echo "$REPOS" | grep -q '|http://deb.debian.org/debian-security|'; then
+		REPOS="$(echo "$REPOS" | grep '|http://deb.debian.org/debian-security|')
+$(echo "$REPOS" | grep -v '|http://deb.debian.org/debian-security|')"
+	fi
 	URLS="$(echo "$REPOS" | cut -f 2 -d '|')"
 
 	for ONE_URL in ${URLS}
