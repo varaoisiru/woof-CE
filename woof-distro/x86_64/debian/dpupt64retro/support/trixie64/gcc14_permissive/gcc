@@ -1,3 +1,4 @@
 #!/bin/sh
-ggg=`ls /usr/bin/x86_64-linux-gnu-gcc-1*`
-exec ${ggg} -fpermissive -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=int-conversion "$@"
+ggg=`ls /usr/bin/x86_64-linux-gnu-gcc-1* 2>/dev/null | head -n 1`
+[ -n "$ggg" ] || ggg=/usr/bin/x86_64-linux-gnu-gcc
+exec "$ggg" -fpermissive -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=int-conversion "$@"
